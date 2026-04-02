@@ -1,0 +1,8 @@
+Flask==3.0.3
+ultralytics==8.2.0
+opencv-python==4.9.0.80
+pandas==2.2.2
+reportlab==4.2.0
+openpyxl==3.1.2
+torch==2.3.0 --index-url https://download.pytorch.org/whl/cpu
+numpy==1.26.4
