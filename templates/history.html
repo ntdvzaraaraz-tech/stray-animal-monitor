@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>История обработки</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>История запросов</h1>
+    <a href="/">🏠 На главную</a> |
+    <a href="/report/pdf">📄 Скачать PDF-отчёт</a> |
+    <a href="/report/excel">📊 Скачать Excel-отчёт</a>
+    <table>
+        <tr>
+            <th>ID</th><th>Время</th><th>Файл</th><th>Тип</th><th>Режим</th><th>Животных</th><th>Ср. уверенность</th><th>Результат</th>
+        </tr>
+        {% for rec in records %}
+        <tr>
+            <td>{{ rec.id }}</td>
+            <td>{{ rec.timestamp }}</td>
+            <td>{{ rec.filename }}</td>
+            <td>{{ rec.type }}</td>
+            <td>{{ rec.mode }}</td>
+            <td>{{ rec.animal_count }}</td>
+            <td>{{ rec.avg_conf }}</td>
+            <td><a href="/results/{{ rec.result_file }}">Просмотр</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

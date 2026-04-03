@@ -1,0 +1,34 @@
+!DOCTYPE html
+html
+head
+    titleВеб-камераtitle
+head
+body
+    h1📷 Поток с веб-камерыh1
+    video id=video width=640 height=480 autoplayvideo
+    canvas id=canvas style=displaynone;canvas
+    button id=capture🐕 Обнаружить животныхbutton
+    div id=resultdiv
+    script
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        navigator.mediaDevices.getUserMedia({ video true })
+            .then(stream = { video.srcObject = stream; });
+        document.getElementById('capture').onclick = () = {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const dataURL = canvas.toDataURL('imagejpeg');
+            fetch('process_frame', {
+                method 'POST',
+                headers { 'Content-Type' 'applicationjson' },
+                body JSON.stringify({ image dataURL })
+            }).then(res = res.json()).then(data = {
+                document.getElementById('result').innerHTML = `pОбнаружено ${data.count} животныхpimg src=${data.result_url} width=400`;
+            });
+        };
+    script
+    pa href=🔙 На главнуюap
+body
+html

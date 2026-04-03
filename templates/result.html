@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Результат</title>
+</head>
+<body>
+    <h1>Результат обработки</h1>
+    <p>🐕🐈 Обнаружено животных: {{ animal_count }}</p>
+    <p>📊 Средняя уверенность: {{ avg_conf }}</p>
+    <img src="/results/{{ result_filename }}" alt="Result" style="max-width:100%; border:1px solid #ccc;">
+    <p><a href="/">🔁 Обработать другой файл</a> | <a href="/history">📜 История</a></p>
+</body>
+</html>

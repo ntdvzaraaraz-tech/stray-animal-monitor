@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мониторинг бездомных животных</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .container { max-width: 800px; margin: auto; }
+        input, select, button { margin: 10px; padding: 8px; }
+        .stats { background: #f0f0f0; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐾 Мониторинг бездомных животных (собаки и кошки)</h1>
+        <div class="stats">
+            <p>Всего обработано файлов: {{ total_files }}</p>
+            <p>Всего обнаружено животных: {{ total_animals }}</p>
+        </div>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <label>Выберите файл (изображение или видео):</label>
+            <input type="file" name="file" accept="image/*,video/*" required><br>
+            <label>Режим:</label>
+            <select name="mode">
+                <option value="detection">Детекция (рамки)</option>
+                <option value="segmentation">Сегментация (маски)</option>
+            </select><br>
+            <button type="submit">Обработать</button>
+        </form>
+        <p><a href="/history">📋 История запросов</a></p>
+        <p><a href="/camera">📷 Веб-камера</a></p>
+    </div>
+</body>
+</html>
